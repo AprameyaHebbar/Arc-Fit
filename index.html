@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10151d"><meta name="description" content="ARC FIT personal gym companion">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<title>ARC FIT</title>
+<style>
+:root{color-scheme:dark;--bg:#10151d;--panel:#1b2631;--panel2:#202d38;--mint:#a5e7d0;--muted:#aab6c2;--line:#34404b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#f7f9fb;font:16px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 16px calc(84px + env(safe-area-inset-bottom));max-width:720px;margin-inline:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 2px 18px}h1{font-size:29px;letter-spacing:1px;margin:0}h1 span{color:var(--mint)}.sub,.muted{color:var(--muted)}.sub{font-size:11px;letter-spacing:1.5px;margin-top:4px}
+main{padding-bottom:12px}.view{display:none}.view.active{display:block}.card{background:var(--panel2);border:1px solid #2b3945;border-radius:17px;padding:16px;margin:12px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric strong{display:block;font-size:25px;margin:7px 0}.metric small,.muted{font-size:13px}.eyebrow{color:var(--mint);font-size:12px;font-weight:700;letter-spacing:1px;text-transform:uppercase}h2{font-size:23px;margin:12px 0 5px}h3{font-size:16px;margin:0 0 8px}.btn{border:0;border-radius:12px;padding:13px 16px;background:var(--mint);color:#102019;font-weight:750;font-size:15px;cursor:pointer}.btn.secondary{background:#34434e;color:#fff}.btn.full{width:100%;margin-top:10px}.exercise{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line)}.exercise:last-child{border:0}.exercise input{width:21px;height:21px;accent-color:var(--mint)}.exercise b{display:block}.exercise small{color:var(--muted)}.bar{height:8px;background:#43505b;border-radius:10px;overflow:hidden}.bar span{display:block;height:100%;background:var(--mint);width:0}.tabs{position:fixed;bottom:0;left:0;right:0;background:#141d26;border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:9px 4px calc(9px + env(safe-area-inset-bottom));z-index:3}.tabs button{background:none;border:0;color:var(--muted);font-size:11px;padding:5px 8px}.tabs button.active{color:var(--mint)}.tabs i{display:block;font-style:normal;font-size:20px;margin-bottom:3px}input,textarea{width:100%;background:#121b24;color:#fff;border:1px solid #40505d;border-radius:10px;padding:12px;font:inherit;margin:5px 0 10px}label{font-size:13px;color:var(--muted)}.notice{font-size:12px;color:var(--muted);line-height:1.5}.pill{display:inline-block;background:#263b38;color:var(--mint);padding:6px 9px;border-radius:20px;font-size:11px}
+</style></head>
+<body>
+<header><div><h1>ARC <span>FIT.</span></h1><div class="sub">YOUR PERSONAL GYM COMPANION</div></div><div class="pill">PERSONAL EDITION</div></header>
+<main>
+<section id="home" class="view active">
+ <div class="eyebrow">Welcome back</div><h2>Your training, in one place.</h2><p class="muted">Build consistency. Track your sessions. Progress at your own pace.</p>
+ <div class="grid"><div class="card metric"><div class="muted">This week's sessions</div><strong id="sessionCount">0</strong><small>Completed workouts</small></div><div class="card metric"><div class="muted">Today's exercises</div><strong id="exerciseCount">0/6</strong><small>Checked off</small></div></div>
+ <div class="card"><h3>Today's workout</h3><div class="bar"><span id="homeBar"></span></div><p class="muted" id="homeStatus">Ready when you are.</p><button class="btn full" onclick="show('workout')">Open workout →</button></div>
+ <div class="card"><h3>ARC FIT reminder</h3><p class="notice">Warm up first, use controlled technique, and stop if you feel pain, dizziness or unwell. Ask gym staff to check unfamiliar movements.</p></div>
+</section>
+<section id="workout" class="view">
+ <div class="eyebrow">Training session</div><h2>Full-body foundation</h2><p class="muted">A sample beginner session. Adjust with a qualified trainer to suit your needs.</p>
+ <div class="card" id="exerciseList"></div><div class="card"><h3>Session progress</h3><div class="bar"><span id="workBar"></span></div><p class="muted" id="workStatus">0 of 6 completed</p><button class="btn full" onclick="finishWorkout()">Complete session</button></div>
+</section>
+<section id="progress" class="view">
+ <div class="eyebrow">Your history</div><h2>Progress log</h2><div class="card"><label for="logNote">Session notes / strength milestones</label><textarea id="logNote" rows="3" placeholder="Example: Practised controlled form on chest press..."></textarea><button class="btn full" onclick="saveNote()">Save note</button></div><div id="history"></div><p class="notice">Records are stored locally on this device. Clearing browser website data may erase them.</p>
+</section>
+<section id="nutrition" class="view">
+ <div class="eyebrow">Daily habits</div><h2>Nutrition & hydration</h2><div class="card"><h3>Water check-in</h3><div style="font-size:26px;color:var(--mint);font-weight:750" id="waterValue">0 glasses</div><p class="muted">A simple reminder tracker, not a prescribed target.</p><button class="btn" onclick="addWater()">+ Add a glass</button> <button class="btn secondary" onclick="resetWater()">Reset</button></div><div class="card"><h3>Meal notes</h3><textarea id="mealNote" rows="4" placeholder="Record meals, snacks or how you felt during training..."></textarea><button class="btn full" onclick="saveMeal()">Save meal notes</button></div><p class="notice">Aim for regular, balanced meals and enough food to support learning, daily life and exercise. No calorie targets are needed here.</p></section>
+</main>
+<nav class="tabs"><button class="active" data-tab="home" onclick="show('home')"><i>⌂</i>Home</button><button data-tab="workout" onclick="show('workout')"><i>◉</i>Workout</button><button data-tab="progress" onclick="show('progress')"><i>▥</i>Progress</button><button data-tab="nutrition" onclick="show('nutrition')"><i>♧</i>Nutrition</button></nav>
+<script>
+const exercises=[["Warm-up","5–10 minutes easy movement"],["Leg press","2–3 sets · 8–12 controlled reps"],["Chest press","2–3 sets · 8–12 controlled reps"],["Lat pulldown","2–3 sets · 8–12 controlled reps"],["Seated cable row","2 sets · 8–12 controlled reps"],["Cool-down","Gentle comfortable movement"]];
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem("arcfit_"+k))??d}catch{return d}};
+let checks=get("checks",[]),sessions=get("sessions",[]),notes=get("notes",[]),water=get("water",0),meal=get("meal","");
+function persist(k,v){localStorage.setItem("arcfit_"+k,JSON.stringify(v))}
+function show(id){document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===id));document.querySelectorAll(".tabs button").forEach(x=>x.classList.toggle("active",x.dataset.tab===id));refresh()}
+function renderExercises(){document.getElementById("exerciseList").innerHTML=exercises.map((e,i)=>`<label class="exercise"><input type="checkbox" ${checks.includes(i)?"checked":""} onchange="toggleExercise(${i},this.checked)"><span><b>${e[0]}</b><small>${e[1]}</small></span></label>`).join("")}
+function toggleExercise(i,on){checks=on?[...new Set([...checks,i])]:checks.filter(x=>x!==i);persist("checks",checks);refresh()}
+function finishWorkout(){if(checks.length!==exercises.length){alert("Complete the session when you're ready. You can leave exercises unchecked.");return}sessions.unshift(new Date().toLocaleDateString());persist("sessions",sessions);checks=[];persist("checks",checks);refresh();alert("Session saved. Nice work showing up!")}
+function saveNote(){const v=document.getElementById("logNote").value.trim();if(!v)return;notes.unshift({date:new Date().toLocaleDateString(),text:v});persist("notes",notes);document.getElementById("logNote").value="";refresh()}
+function addWater(){water++;persist("water",water);refresh()}function resetWater(){water=0;persist("water",water);refresh()}
+function saveMeal(){meal=document.getElementById("mealNote").value;persist("meal",meal);alert("Meal notes saved on this device.")}
+function refresh(){document.getElementById("sessionCount").textContent=sessions.length;document.getElementById("exerciseCount").textContent=checks.length+"/6";let p=checks.length/6*100;document.getElementById("homeBar").style.width=p+"%";document.getElementById("workBar").style.width=p+"%";document.getElementById("homeStatus").textContent=checks.length?"You're making progress. Keep a comfortable pace.":"Ready when you are.";document.getElementById("workStatus").textContent=checks.length+" of 6 completed";document.getElementById("waterValue").textContent=water+" glasses";document.getElementById("mealNote").value=meal;document.getElementById("history").innerHTML=[...sessions.map(d=>({date:d,text:"Workout completed"})),...notes].map(n=>`<div class="card"><div class="eyebrow">${n.date}</div><p>${escapeHtml(n.text)}</p></div>`).join("")||'<p class="muted">Your saved sessions and notes will appear here.</p>';renderExercises()}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+refresh();
+if("serviceWorker" in navigator && location.protocol.startsWith("http"))navigator.serviceWorker.register("./sw.js").catch(()=>{});
+</script></body></html>
